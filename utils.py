@@ -38,7 +38,7 @@ def read_input_file(file_path):
 def parse_input_text(input_text):
     age = None
     sex = None
-    rac = "other/unknown"
+    rac = "unknown"
     pres_list = []
         
     lines = [each_line.lower() for each_line in input_text.strip().split('\n')]
@@ -60,8 +60,10 @@ def parse_input_text(input_text):
                 rac = race
             elif race in ['hispanic', 'latino']:
                 rac = 'hispanic/latino'
+            elif race in ['', 'unknown']:
+                rac = "unknown"
             else:
-                rac = "other"
+                rac = "others"
         
         # Extract prescriptions
         elif line.startswith('prescriptions:'):
